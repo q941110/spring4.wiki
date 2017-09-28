@@ -21,11 +21,11 @@ private Encryptor encryptor = new Encryptor();
 
 
 
-코드 간결, 이해하기 쉽고 테스트하기 쉬워짐
+코드 간결, 이해하기 쉽고 테스트하기 쉬워짐 \
 
-결합성 높은 코드는 테스트/이해/재사용 어려움
-DI가 객체 간 결합성 떨어트려줌
-DI : 의존하는 객체를 외부에서 넣어주는 방식
+결합성 높은 코드는 테스트/이해/재사용 어려움 \
+DI가 객체 간 결합성 떨어트려줌 \
+DI : 의존하는 객체를 외부에서 넣어주는 방식 \
 DI에서 의존 객체를 전달하는 방법은 크게 생성자 방식과 프로퍼티 설정 방식으로 구분
 1. 생성자 방식
 ```java
@@ -79,7 +79,8 @@ public class Config {
    }
 }
 ```
-스프링은 @Configuraion 애노테이션이 붙은 클래스르 설정 정보로 사용한다. 스프링이 제공할 빈 객체는 @Bean 애노테이션을 이용해서 지정. \
+스프링은 @Configuraion 애노테이션이 붙은 클래스르 설정 정보로 사용한다. \
+스프링이 제공할 빈 객체는 @Bean 애노테이션을 이용해서 지정. \
 @Bean 애노테이션은 빈 객체를 생성하는 메서드에 적용. 
 
 ## 애노테이션을 이용한 객체 간 의존 자동 연결
@@ -110,9 +111,9 @@ public void setSerarchClientFactory(SearchClientFactory searchClientFactory) {
 
 
 ## @ComponentScan
-: 특정 패키지에 위치한 클래스를 스프링 빈으로 자동으로 등록하고 의존 자동설정을 통해서 각 빈 간의 의존을 처리하는 것?
-스프링 컨테이너가 @Component 애노테이션이 적용된 클래스를 검색하여 빈으로 등록해줌.
-스캔 대상 - @Component, @Controller, @Service, @Repository
+: 특정 패키지에 위치한 클래스를 스프링 빈으로 자동으로 등록하고 의존 자동설정을 통해서 각 빈 간의 의존을 처리하는 것? \
+스프링 컨테이너가 @Component 애노테이션이 적용된 클래스를 검색하여 빈으로 등록해줌. \
+스캔 대상 - @Component, @Controller, @Service, @Repository \
 
 
 
