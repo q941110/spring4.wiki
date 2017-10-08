@@ -26,3 +26,70 @@ public DataSource dataSource() {
    p:username="root"
    p:password="1234" />
 ```
+
+## JDBC 템플릿
+'''java
+private static final String SQL_INSERT_USER = "INSERT INTO user (username, password, email) values (?, ?, ?)";
+private DataSource dataSource;
+
+public void addUser(User user) {
+   Connection conn = null;
+   PreparedStatement stmt = null;
+
+   try {
+      conn = dataSource.getConnection();
+      stmt = conn.prepareStatement(SQL_INSERT_USER);
+      
+      stmt.setString(1, user.getUsername());
+      stmt.setString(2, user.getPassword());
+      stmt.setString(3, user.getEmail());
+      stmt.execute();
+   } catch (SQLExveption e) {
+      // 예외처리
+   } finally {
+      try {
+         if (stmt != null) {
+            stmt.close();
+         }
+         if (conn != null) {
+            conn.close();
+         }
+      } catch (SQLException e) {
+         // 예외처리
+      }
+   }
+```
+
+JDBC 템플릿을 사용하면 코드가 훨씬 간결해진다. \
+스프링은 다음과 같은 JDBC 템플릿 클래스를 제공한다.
+- JdbcTemplate : 스프링의 가장 기본적인 JDBC 템플릿으로서, Indexed parameter 기반의 쿼리를 통해 데이터베이스를 쉽게 엑세스하는 기능을 제공한다.
+- NamedParameterJdbcTemplate : SQL과 값들을 named parameter로 바인딩하여 쿼리를 수행할 수 있게 해주는 JDBC 템플릿 클래스다.
+
+### NamedParameterJdbcTemplate을 사용하여 데이터 추가하기
+모든 JdbcTemplate은 DataSource가 있어야 작동한다. 다음과 같이 빈을 설정하면 된다.
+```java
+@Bean
+public NamedParameterJdbcTemplate jdbcTemplate(DataSource dataSource) {
+   return new NamedParameterJdbcTemplate(dataSource);
+}
+```
+
+코드는 다음과 같이 바뀔 수 있다.
+```java
+private static final String INSERT_USER = 
+        "INSERT INTO user (username, password, email) " +
+        "VALUES (":username, :password, :email)";
+
+public void addUser(User user) {
+   Map<String, Object> param = new HashMap<String, Object>();
+
+   param.put("username", user.getUsername());
+   param.put("password", user.getPassword());
+   param.put("email", user.getEmail());
+
+   jdbcOperations.update(INSERT_USER, param);
+}
+```
+
+## 요약
+JDBC는 자바로 관계형 데이터를 다루기 위한 가장 기본적인 방법이다. 그러나 다루기 힘들다. .....
