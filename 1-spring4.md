@@ -69,12 +69,12 @@ public Employee getEmployeeById(long id) {
       stmt = conn.prepareSatement (
              "SELECT id, firstname, lastname, salary " +
              "FROM employee " +
-             "WHERE id = ?");  // 직원 조회
+             "WHERE id = ?"); 
       stmtsetLong(1, id);
       rs = stmt.executeQuery();
       Employee employee = null;
       if (rs.next()) {
-         employee = new Employee(); // 데이터로붜 객체 생성
+         employee = new Employee(); 
          employee.setId(rs.getLong("id"));
          employee.setFirstName(rs.getString("firstname"));
          employee.setLastName(rs.getString("lastname"));
