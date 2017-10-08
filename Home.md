@@ -6,6 +6,7 @@
 - ## [7 고급 스프링 MVC](https://github.com/q941110/spring4/wiki/7-%EA%B3%A0%EA%B8%89-%EC%8A%A4%ED%94%84%EB%A7%81-MVC)
 - ## [9 웹 애플리케이션 보안](https://github.com/q941110/spring4/wiki/9-%EC%9B%B9-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EB%B3%B4%EC%95%88)
 - ## [10 스프링과 JDBC](https://github.com/q941110/spring4/wiki/10-%EC%8A%A4%ED%94%84%EB%A7%81%EA%B3%BC-JDBC%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EC%97%AC-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+- ## [13 데이터 캐싱하기](https://github.com/q941110/spring4/wiki/13-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%BA%90%EC%8B%B1%ED%95%98%EA%B8%B0)
 
 ===============================================================
 
