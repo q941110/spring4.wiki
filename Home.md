@@ -4,6 +4,7 @@
 - ## [5 스프링 웹 애플리케이션 만들기](https://github.com/q941110/spring4/wiki/5-%EC%8A%A4%ED%94%84%EB%A7%81-%EC%97%A1-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - ## [6 웹 뷰 렌더링](https://github.com/q941110/spring4/wiki/6-%EC%9B%B9-%EB%B7%B0-%EB%A0%8C%EB%8D%94%EB%A7%81)
 - ## [7 고급 스프링 MVC](https://github.com/q941110/spring4/wiki/7-%EA%B3%A0%EA%B8%89-%EC%8A%A4%ED%94%84%EB%A7%81-MVC)
+- ## [8 웹 애플리케이션 보안](https://github.com/q941110/spring4/wiki/9-%EC%9B%B9-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EB%B3%B4%EC%95%88)
 
 ===============================================================
 
