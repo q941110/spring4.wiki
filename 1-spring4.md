@@ -84,7 +84,7 @@ public Employee getEmployeeById(long id) {
    } catch (SQLException e) {
    
    } finally {
-      if (rs != null) { // 정리 작업
+      if (rs != null) { 
          try {
             rs.close();
          } catch (SQLException e) {}
@@ -94,7 +94,7 @@ public Employee getEmployeeById(long id) {
             stmt.close();
          } catch (SQLException e) {}
       }
-      if (conn != null) { // 정리 작업
+      if (conn != null) { 
          try {
             conn.close();
          } catch (SQLException e) {}
@@ -114,7 +114,7 @@ public Employee getEmployeeById(long id) {
          "FROM employee " +
          "WHERE id = ?",
          new RowMapper<Employee>() {
-            public Employee mapRow(ResultSet rs, int rowNum) throws SQLException { // 결과를 객체에 매핑
+            public Employee mapRow(ResultSet rs, int rowNum) throws SQLException { 
                Employee employee = new Employee();
                employee.setId(rs.getLong("id"));
                employee.setFirstName(rs.getString("firstname"));
@@ -149,7 +149,8 @@ public Employee getEmployeeById(long id) {
 
 자바 설정에서 애플리케이션 컨텍스트를 얻기위한 방법은 다음과 같다.
 ```java
-ApplicationContext context = new AnnotationConfigApplicationContext(com.springtest.config.Config.class);
+ApplicationContext context =
+        new AnnotationConfigApplicationContext(com.springtest.config.Config.class);
 ```
 애플리케이션 컨텍스트를 얻은 다음, 컨텍스트의 getBean() 메소드를 호출하여 스프링 컨테이너에서 빈을 조회한다.
 
