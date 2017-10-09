@@ -28,7 +28,7 @@ public DataSource dataSource() {
 ```
 
 ## JDBC 템플릿
-'''java
+```java
 private static final String SQL_INSERT_USER = "INSERT INTO user (username, password, email) values (?, ?, ?)";
 private DataSource dataSource;
 
