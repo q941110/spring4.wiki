@@ -115,9 +115,9 @@ public class Category {
 		<tr>
 			<td>${cateList.name}</td>
 			<td><input type="button" value="수정" class="btnCate" 
-                               onclick="updateCategory('${cateList.id}', '${cateList.name}')"></td>
+                             onclick="updateCategory('${cateList.id}','${cateList.name}')"></td>
 			<td><input type="button" value="삭제" class="btnCate" 
-                              onclick="deleteCategory(${cateList.id})"></td>
+                             onclick="deleteCategory(${cateList.id})"></td>
 		</tr>
 </c:forEach>
 	</table>
