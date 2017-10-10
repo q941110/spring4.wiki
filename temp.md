@@ -40,7 +40,8 @@ public class CategoryServiceimpl implements CategoryService {
 @Repository
 public class CategoryDao {
     private NamedParameterJdbcTemplate jdbc; 
-    private RowMapper<Category> rowMapper = BeanPropertyRowMapper.newInstance(Category.class); 
+    private RowMapper<Category> rowMapper 
+        = BeanPropertyRowMapper.newInstance(Category.class); 
 
     final static String SELECT_ALL = "SELECT id, name FROM category ORDER BY id";
     
@@ -61,9 +62,7 @@ public class Category {
 	private int id;
 	private String name;
 	
-	
 	public Category() {
-		
 	}
 	
 	public Category(String name) {
@@ -89,9 +88,7 @@ public class Category {
 	@Override
 	public String toString() {
 		return "Category [id=" + id + ", name=" + name + "]";
-	}
-	
-	
+	}	
 }
 
 ```
@@ -99,7 +96,8 @@ public class Category {
 ```html
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" 
+   "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
