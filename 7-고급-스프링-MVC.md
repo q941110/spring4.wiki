@@ -17,7 +17,7 @@ public class MyServletInitializer implements WebApplicationInitializer {
 서블릿 3.0 컨테이너로 배포할 때 WebApplicationInitializer는 자바로 서블릿, 필터, 리스너를 등록하기 위한 일반적인 방법이다. 하지만 필터를 등록하여 단순히 DispatcherServlet에만 매핑한다면, 간단하게 AbstractAnnotationConfigDispatcherServletInitializer를 사용하면 된다.
 
 다수의 필터를 DispatcherServlet에 매핑하기 위해 필요한 것은 AbstractAnnotationConfigDispatcherServletInitializer의 getServletFilters() 메소드 오버라이드다. 
-'''java
+```java
 @Override
 protected Filter[] getServletFilters() {
    return new Filter[] { new MyFilter() };
