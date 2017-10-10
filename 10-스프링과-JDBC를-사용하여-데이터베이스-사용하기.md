@@ -61,6 +61,39 @@ public void addUser(User user) {
    }
 ```
 
+```java
+private static final String SQL_UPDATE_USER = 
+      "UPDATE user SET password = ?, email = ? " +
+      "WHERE username = ?";
+private DataSource dataSource;
+
+public void editUser(User user) {
+   Connection conn = null;
+   PreparedStatement stmt = null;
+
+   try {
+      conn = dataSource.getConnection();
+      stmt = conn.prepareStatement(SQL_UPDATE_USER);
+      
+      stmt.setString(1, user.getPassword());
+      stmt.setString(2, user.getEmail());
+      stmt.setString(3, user.getUsername());
+      stmt.execute();
+   } catch (SQLExveption e) {
+      // 예외처리
+   } finally {
+      try {
+         if (stmt != null) {
+            stmt.close();
+         }
+         if (conn != null) {
+            conn.close();
+         }
+      } catch (SQLException e) {
+         // 예외처리
+      }
+   }
+```
 JDBC 템플릿을 사용하면 코드가 훨씬 간결해진다. \
 스프링은 다음과 같은 JDBC 템플릿 클래스를 제공한다.
 - JdbcTemplate : 스프링의 가장 기본적인 JDBC 템플릿으로서, Indexed parameter 기반의 쿼리를 통해 데이터베이스를 쉽게 엑세스하는 기능을 제공한다.
