@@ -26,3 +26,4 @@ JDBC : 쿼리작성, Dto 생성 불편. -> 하이버네이트 (/ JPA)
 
 ## 참고
 - [뷰 비교](http://millky.com/@origoni/post/1144?language=ko_kr)
+- [템플릿엔진](http://kwonnam.pe.kr/wiki/java/template_engine)
