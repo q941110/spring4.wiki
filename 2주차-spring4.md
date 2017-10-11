@@ -1,3 +1,5 @@
+## 2주차 스프링4
+1주차 발표자료에 View, DB, Security, Lamda 등 스프링4에 맞춰서 심화
 
 
 
@@ -6,6 +8,5 @@
 
 
 
-
-# 참고
-- [뷰 비교](https://github.com/q941110/spring4/wiki/1%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A7%81)
+## 참고
+- [뷰 비교](http://millky.com/@origoni/post/1144?language=ko_kr)
