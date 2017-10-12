@@ -12,23 +12,13 @@ public class RootController {
 
 
 ```xml
-<beans>
-  <bean class="org.thymeleaf.spring4.view.ThymeleafViewResolver">
-    <property name="templateEngine" ref="templateEngine" />
-  </bean> 
+<!-- https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf-spring4 -->
+<dependency>
+    <groupId>org.thymeleaf</groupId>
+    <artifactId>thymeleaf-spring4</artifactId>
+    <version>2.1.4.RELEASE</version>
+</dependency>
 
-  <bean id="templateEngine"
-        class="org.thymeleaf.spring4.SpringTemplateEngine">
-    <property name="templateResolver" ref="templateResolver" />
-  </bean> 
-
-  <bean id="templateResolver"
-        class="org.thymeleaf.templateresolver.ServletContextTemplateResolver">
-    <property name="prefix" value="/WEB-INF/templates/" />
-    <property name="suffix" value=".html" />
-    <property name="templateMode" value="HTML5" />
-  </bean>
-</beans>  
 ```
 
 ```jsp
