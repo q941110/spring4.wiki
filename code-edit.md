@@ -1,21 +1,34 @@
 ```java
-@Bean
-public ViewResolver viewResolver() {
-     InternalResourceViewResolver resolver = new InternalResourceViewResolver();
-     resolver.setPrefix("/WEB-INF/views/");
-     resolver.setSuffix(".jsp");
-     resolver.setViewClass(org.springframework.web.servlet.view.JstlView.class);
-     return resolver;
+@Controller
+public class RootController {
+
+    @GetMapping("/")
+    public String viewIndex(Model model) {
+        model.addAttribute("greeting", "Hello, world!");
+        return "index";
+    }
 }
 ```
 
 
 ```xml
-<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-     <property name="prefix" value="/WEB-INF/views/" />
-     <property name="suffix" value=".jsp" />
-     <property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
-</bean>
+<beans>
+  <bean class="org.thymeleaf.spring4.view.ThymeleafViewResolver">
+    <property name="templateEngine" ref="templateEngine" />
+  </bean> 
+
+  <bean id="templateEngine"
+        class="org.thymeleaf.spring4.SpringTemplateEngine">
+    <property name="templateResolver" ref="templateResolver" />
+  </bean> 
+
+  <bean id="templateResolver"
+        class="org.thymeleaf.templateresolver.ServletContextTemplateResolver">
+    <property name="prefix" value="/WEB-INF/templates/" />
+    <property name="suffix" value=".html" />
+    <property name="templateMode" value="HTML5" />
+  </bean>
+</beans>  
 ```
 
 ```jsp
