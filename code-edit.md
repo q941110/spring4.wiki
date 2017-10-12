@@ -6,6 +6,7 @@
         Properties properties = new Properties();
         properties.put("default_encoding", "UTF-8");
         freemarkerConfigurer.setFreemarkerSettings(properties);
+        
         return freemarkerConfigurer;
     }
 
@@ -14,7 +15,6 @@
         FreeMarkerViewResolver viewResolver = new FreeMarkerViewResolver();
         viewResolver.setContentType("text/html; charset=UTF-8");
         viewResolver.setSuffix(".ftl");
-        viewResolver.setOrder(2);
 
         return viewResolver;
     }
@@ -27,20 +27,14 @@
 ```xml
 <beans:bean id="freemarkerConfig" 
       class="org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer"> 
-   <beans:property name="templateLoaderPath" value="/WEB-INF/syaku/views/"/> 
+   <beans:property name="templateLoaderPath" value="/WEB-INF/fmt"/> 
    <beans:property name="defaultEncoding" value="utf-8" /> 
-   <beans:property name="freemarkerSettings"> 
-      <beans:props> 
-         <beans:prop key="number_format">0.####</beans:prop> 
-      </beans:props> 
-   </beans:property> 
 </beans:bean> 
+
 <beans:bean 
       class="org.springframework.web.servlet.view.freemarker.FreeMarkerViewResolver"> 
    <beans:property name="contentType" value="text/html; charset=utf-8" /> 
-   <beans:property name="cache" value="true"/> 
-   <beans:property name="prefix" value=""/> 
-   <beans:property name="suffix" value=".html"/> 
+   <beans:property name="suffix" value=".ftl"/> 
 </beans:bean>
 
 
