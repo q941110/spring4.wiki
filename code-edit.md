@@ -1,26 +1,10 @@
 ```java
-  @Bean
-    public FreeMarkerConfigurer freemarkerConfigurer() {
-        FreeMarkerConfigurer freemarkerConfigurer = new FreeMarkerConfigurer();
-        freemarkerConfigurer.setTemplateLoaderPath("/WEB-INF/fmt");
-        Properties properties = new Properties();
-        properties.put("default_encoding", "UTF-8");
-        freemarkerConfigurer.setFreemarkerSettings(properties);
-        
-        return freemarkerConfigurer;
-    }
-
-    @Bean
-    public FreeMarkerViewResolver freemarkerViewResolver() {
-        FreeMarkerViewResolver viewResolver = new FreeMarkerViewResolver();
-        viewResolver.setContentType("text/html; charset=UTF-8");
-        viewResolver.setSuffix(".ftl");
-
-        return viewResolver;
-    }
-
-
-출처: http://netframework.tistory.com/entry/23-View의-표현법-HTML [Programming is Fun]
+@GetMapping("/index")
+public String viewIndex(Model model){
+    model.addAttribute("greeting","Hello!");
+		
+    return "index";
+}
 ```
 
 
@@ -51,24 +35,34 @@
 ```jsp
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<!DOCTYPE html>
-<html lang="ko">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Hello JSP</title>
 </head>
 <body>
-	<c:out value="<xmp>" escapeXml="true"></c:out>
-	<h2>Hello! ${name}</h2>
-	<div>JSP version</div>
+     <h2>${greeting}</h2>
+     <div>JSP Template</div>
 </body>
 </html>
 ```
 
 ```html
-<form:inputText name="userName" value="${user.name}" />
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">  
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></meta>
+      <title>Hello Thymeleaf</title>
+   </head>
+   <body>
+      <h2>${greeting}</h2>
+      <div>Thymeleaf Template</div>
 
-<input type="text " name="userName" value="James Carrot" th:value="${user.name}" />
+	<h2>Hello! <span th:text="${greeting}">Greeting</span></h2>
+	<div>Thymeleaf version</div>
+   </body>
+</html>
+
 
 ```
 
