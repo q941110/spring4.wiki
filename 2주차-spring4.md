@@ -29,3 +29,8 @@ JDBC : 쿼리작성, Dto 생성 불편. -> 하이버네이트 (/ JPA)
 - [템플릿엔진](http://kwonnam.pe.kr/wiki/java/template_engine)
 - [템플릿엔진](http://www.baeldung.com/spring-template-engines)
 - [Tiles vs Sitemesh](http://deoki.tistory.com/66)
+*
+- [템플릿엔진 어떻게 동작하나](https://fengsp.github.io/blog/2016/8/how-a-template-engine-works/)
+- [템플릿엔진 비교](https://rebeccacho.gitbooks.io/spring-study-group/content/chapter6.html)
+- [타임리프 문법](http://www.thymeleaf.org/doc/articles/standarddialect5minutes.html)
+- [템플릿 리스트](http://netframework.tistory.com/entry/23-View%EC%9D%98-%ED%91%9C%ED%98%84%EB%B2%95-HTML)
