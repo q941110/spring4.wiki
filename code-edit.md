@@ -12,13 +12,28 @@ public class RootController {
 
 
 ```xml
-<!-- https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf-spring4 -->
 <dependency>
-    <groupId>org.thymeleaf</groupId>
-    <artifactId>thymeleaf-spring4</artifactId>
-    <version>2.1.4.RELEASE</version>
+   <groupId>javax.servlet</groupId>
+   <artifactId>servlet-api</artifactId>
+   <version>2.5</version>
+   <scope>provided</scope>
 </dependency>
-
+<dependency>
+   <groupId>javax.servlet.jsp</groupId>
+   <artifactId>jsp-api</artifactId>
+   <version>2.1</version>
+   <scope>provided</scope>
+</dependency>
+<dependency>
+    <groupId>javax.servlet</groupId>
+    <artifactId>jstl</artifactId>
+    <version>1.2</version>
+</dependency>
+<dependency>
+    <groupId>taglibs</groupId>
+    <artifactId>standard</artifactId>
+    <version>1.1.2</version>
+</dependency>
 ```
 
 ```jsp
