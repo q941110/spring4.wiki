@@ -1,34 +1,36 @@
 ```java
-@GetMapping("/index")
-public String viewIndex(Model model){
-    model.addAttribute("greeting","Hello!");
-		
-    return "index";
+public class MovieTheater{
+   private MovieFinder movieFinder;  
+
+   public void setMovieFinder(MovieFinder movieFinder){
+      this.movieFinder = movieFinder;
+   }
+}
+
+public class MovieTheater{
+   private MovieFinder movieFinder;
+
+   public MovieTheater(MovieFinder movieFinder){
+      this.movieFinder = movieFinder;
+   }
 }
 ```
 
 
 ```xml
-<beans:bean id="freemarkerConfig" 
-      class="org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer"> 
-   <beans:property name="templateLoaderPath" value="/WEB-INF/fmt"/> 
-   <beans:property name="defaultEncoding" value="utf-8" /> 
-</beans:bean> 
+<bean id="MovieTheater" class="movies.MovieTheater">
+    <constructor-arg ref="MovieFinder"/>    
+</bean>
 
-<beans:bean 
-      class="org.springframework.web.servlet.view.freemarker.FreeMarkerViewResolver"> 
-   <beans:property name="contentType" value="text/html; charset=utf-8" /> 
-   <beans:property name="suffix" value=".ftl"/> 
-</beans:bean>
+<bean id="MovieFinder" class="movies.MovieFinder"/>
 
 
 
-<!-- https://mvnrepository.com/artifact/org.freemarker/freemarker -->
-<dependency>
-    <groupId>org.freemarker</groupId>
-    <artifactId>freemarker</artifactId>
-    <version>2.3.20</version>
-</dependency>
+<bean id="exampleBean" class="movies.ExampleBean">
+    <property name="movieFinder" ref="MovieFinder"/>
+</bean>
+
+<bean id="MovieFinder" class="movies.MovieFinder"/>
 
 ```
 
