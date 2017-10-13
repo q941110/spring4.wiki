@@ -34,3 +34,9 @@ JDBC : 쿼리작성, Dto 생성 불편. -> 하이버네이트 (/ JPA)
 - [템플릿엔진 비교](https://rebeccacho.gitbooks.io/spring-study-group/content/chapter6.html)
 - [타임리프 문법](http://www.thymeleaf.org/doc/articles/standarddialect5minutes.html)
 - [템플릿 리스트](http://netframework.tistory.com/entry/23-View%EC%9D%98-%ED%91%9C%ED%98%84%EB%B2%95-HTML)
+*
+- http://jinpyo900.tistory.com/55
+- http://ooz.co.kr/170
+- [스프링4 웹 소켓](http://netframework.tistory.com/entry/Spring-4x%EC%97%90%EC%84%9C%EC%9D%98-WebSocket-SockJS-STOMP)
+- [웹소켓](http://egloos.zum.com/yoontaesub/v/2045579)
+- [타일즈 예시](http://websystique.com/springmvc/spring-4-mvc-apache-tiles-3-annotation-based-example/)
