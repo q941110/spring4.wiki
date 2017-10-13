@@ -1,36 +1,46 @@
 ```java
-public class MovieTheater{
-   private MovieFinder movieFinder;  
+	@Bean 
+	public FreeMarkerViewResolver freemarkerViewResolver() { 
+		FreeMarkerViewResolver resolver = new FreeMarkerViewResolver(); 
+		resolver.setCache(true); 
+		resolver.setSuffix(".ftl"); 
 
-   public void setMovieFinder(MovieFinder movieFinder){
-      this.movieFinder = movieFinder;
-   }
-}
+                return resolver; 
+	}
+	
+	@Bean 
+	public FreeMarkerConfigurer freemarkerConfig() { 
+	    FreeMarkerConfigurer freeMarkerConfigurer = new FreeMarkerConfigurer(); 
+	    freeMarkerConfigurer.setTemplateLoaderPath("/WEB-INF/views/freemarker/");
 
-public class MovieTheater{
-   private MovieFinder movieFinder;
-
-   public MovieTheater(MovieFinder movieFinder){
-      this.movieFinder = movieFinder;
-   }
-}
+	    return freeMarkerConfigurer; 
+	}
 ```
 
 
 ```xml
-<bean id="MovieTheater" class="movies.MovieTheater">
-    <constructor-arg ref="MovieFinder"/>    
-</bean>
+<dependency>
+	<groupId>org.thymeleaf</groupId>
+	<artifactId>thymeleaf</artifactId>
+	<version>3.0.3.RELEASE</version>
+</dependency>
+<dependency>
+    	<groupId>org.thymeleaf</groupId>
+   	<artifactId>thymeleaf-spring4</artifactId>
+    	<version>3.0.3.RELEASE</version>
+</dependency>
 
-<bean id="MovieFinder" class="movies.MovieFinder"/>
 
 
+<bean id="freemarkerViewResolver"
+  class="org.springframework.web.servlet.view.freemarker.FreeMarkerViewResolver"
+  p:cache="templateEngine"
+  p:suffix=".ftl" />
 
-<bean id="exampleBean" class="movies.ExampleBean">
-    <property name="movieFinder" ref="MovieFinder"/>
-</bean>
+<bean id="freemarkerConfig" 
+  class="org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer"
+  p:templateLoaderPath="/WEB-INF/views/freemarker/" />
 
-<bean id="MovieFinder" class="movies.MovieFinder"/>
 
 ```
 
@@ -51,24 +61,37 @@ public class MovieTheater{
 ```
 
 ```html
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">  
-   <head>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></meta>
-      <title>Hello Thymeleaf</title>
-   </head>
-   <body>
-      <h2>${greeting}</h2>
-      <div>Thymeleaf Template</div>
-
-	<h2>Hello! <span th:text="${greeting}">Greeting</span></h2>
-	<div>Thymeleaf version</div>
-   </body>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Hello Thymeleaf</title>
+</head>
+<body>
+	<h2><span th:text="${greeting}">Greeting</span></h2>
+	<div>Thymeleaf Template</div>
+</body>
 </html>
-
-
 ```
 
 ```property
 home.welcome=안녕하세요! {0}
 home.welcome=반가워요! {1}
+```
+
+```ftl
+<#ftl encoding="utf-8"/>
+
+<html>
+
+<head>
+	<title>Hello Freemarker</title>
+</head>
+<body>
+	<h2>${greeting}</h2>
+	<div>Freemarker Template</div>
+</body>
+
+</html>
+
 ```
