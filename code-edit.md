@@ -1,20 +1,16 @@
 ```java
-	@Bean 
-	public FreeMarkerViewResolver freemarkerViewResolver() { 
-		FreeMarkerViewResolver resolver = new FreeMarkerViewResolver(); 
-		resolver.setCache(true); 
-		resolver.setSuffix(".ftl"); 
+@Configuration 
+@EnableWebSocket 
+@EnableWebMvc 
+@ComponentScan(basePackages = { "me.xyzlast.controllers", "me.xyzlast.handlers" }) 
+public class ControllerConfiguration extends WebMvcConfigurerAdapter implements WebSocketConfigurer { 
+   @Autowired private EchoHandler echoHandler; 
+   @Override public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) { 
+      registry.addHandler(echoHandler, "/echo"); 
+   } 
+}
 
-                return resolver; 
-	}
-	
-	@Bean 
-	public FreeMarkerConfigurer freemarkerConfig() { 
-	    FreeMarkerConfigurer freeMarkerConfigurer = new FreeMarkerConfigurer(); 
-	    freeMarkerConfigurer.setTemplateLoaderPath("/WEB-INF/views/freemarker/");
 
-	    return freeMarkerConfigurer; 
-	}
 ```
 
 
